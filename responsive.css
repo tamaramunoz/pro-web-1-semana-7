@@ -1,0 +1,61 @@
+/* =======================================================
+   MEDIA QUERY: pantallas anchas de escritorio a tablets
+========================================================== */
+@media screen and (min-width: 801px) {
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding: 40px;
+  }
+    
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* =======================================
+  MEDIA QUERY: impresión en blanco y negro
+========================================== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    filter: grayscale(100%); /* convierte todo a escala de grises */
+  }
+  
+  nav, iframe, .seccion-audio {
+    display: none; /* oculta elementos no aptos para impresión */
+  }
+}
+
+/* =========================================================
+  Además estilos base o Mobile First
+  Se aplican a celulares y pantallas pequeñas por defecto
+============================================================ */
+@media screen and (max-width: 800px) {
+.grid-container {
+  width: 100%;
+  margin-left: auto;
+    margin-right: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    min-width: 0;
+    grid-template-areas: 
+        "quienes"
+        "menu"
+        "especialidades"
+        "promociones"
+        "semana"
+        "videos"
+        "formularios";
+  }
+
+  .area-menu {
+      grid-template-columns: 1fr !important;
+  }
+}
